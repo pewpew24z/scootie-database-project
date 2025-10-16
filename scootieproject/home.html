@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scootie - Chiang Mai Scooter Rental</title>
+  <link rel="stylesheet" href="css/home.css">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+
+    /* Profile Icon Styles */
+    .profile-icon {
+      display: none;
+      position: absolute;
+      top: 18px;
+      right: 40px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4FC3F7 0%, #764ba2 100%);
+      align-items: center;
+      justify-content: center;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s;
+      text-decoration: none;
+      padding: 6px;
+      z-index: 1000;
+    }
+    
+    .profile-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: white;
+    }
+    
+    .profile-icon:hover {
+      transform: scale(1.1);
+    }
+    
+    .navbar {
+      position: relative;
+    }
+    
+    .nav-links {
+      padding-right: 80px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="image/scootie.png" alt="Scootie Logo">
+      <h1>Scootie</h1>
+    </div>
+    <nav class="nav-links">
+      <a href="home.html" class="active">Home</a>
+      <a href="book.html">Book a Scooter</a>
+      <a href="login.html" id="login-link">Log In</a>
+      <a href="customer_account.html" id="profile-icon" class="profile-icon"></a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Rent a scooter anywhere in <span>Chiang Mai</span></h2>
+    <p>Explore the city with Scootie – fun, easy, and fast!</p>
+    <a href="book.html" class="btn">Book a Scooter</a>
+  </section>
+
+  <!-- Promotion Section -->
+  <section class="promotion-section">
+    <h3>🔥 Current Promotions 🔥</h3>
+    <div class="promotion-list">
+      <div class="promotion-card">
+        <h4>Rainy Season Special</h4>
+        <p class="desc">15% off for all rentals during the rainy season.</p>
+        <p><strong>Discount:</strong> 15%</p>
+        <p><strong>Valid:</strong> Sep 1, 2025 – Oct 31, 2025</p>
+        <p><strong>For:</strong> All Members</p>
+      </div>
+
+      <div class="promotion-card">
+        <h4>VIP Long-Term Rental</h4>
+        <p class="desc">25% off for VIP members renting for 7 days or more.</p>
+        <p><strong>Discount:</strong> 25%</p>
+        <p><strong>Valid:</strong> Jan 1, 2025 – Dec 31, 2025</p>
+        <p><strong>For:</strong> VIP Members</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // check login status , show profile icon
+    document.addEventListener("DOMContentLoaded", () => {
+      const userId = localStorage.getItem("userId");
+      const customerName = localStorage.getItem("customerName");
+      const loginLink = document.getElementById("login-link");
+      const profileIcon = document.getElementById("profile-icon");
+
+      if (userId && customerName) {
+        // hide Login link show Profile icon
+        loginLink.style.display = "none";
+        profileIcon.style.display = "flex";
+        
+        // ใส่ SVG user icon
+        profileIcon.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+        `;
+      } else {
+        profileIcon.style.display = "none";
+        profileIcon.innerHTML = "";
+      }
+    });
+  </script>
+</body>
+</html>
